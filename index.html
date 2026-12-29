@@ -1,20 +1,329 @@
-هیچ آدرس سایت یا نام اکانتمی نباید بنویسید؛ باید کدهایی که آن هوش مصنوعی قبلی (Claude) برایتان نوشته را کپی کنید و داخل گیت‌هاب بگذارید.
-گیت‌هاب خودش آدرس سایت را به شما می‌دهد، شما فقط باید کد سایت را به آن بدهید. الان دقیقاً این کارها را انجام دهید:
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طراحی سایت | سایتی که کار می‌کنه</title>
+<meta name="claude:search" content="صفحه معرفی خدمات طراحی سایت فارسی با مقایسه‌ی تعاملی قبل و بعد، فهرست خدمات، مراحل کار، نمونه‌های دمو و پرسش‌های رایج. طراحی روشن و خطی با تایپوگرافی فارسی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF0EA;--panel:#F8F9F5;--ink:#15181F;--mute:#5E6572;--line:#D3D8CF;--blue:#2740D8;--tint:#DCE2F8;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#101216;--panel:#171A21;--ink:#ECEEF2;--mute:#9AA1AD;--line:#2A2F38;--blue:#8EA2FF;--tint:#1B2240;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#101216;--panel:#171A21;--ink:#ECEEF2;--mute:#9AA1AD;--line:#2A2F38;--blue:#8EA2FF;--tint:#1B2240;color-scheme:dark}
 
-۱. کپی کردن کدها از هوش مصنوعی قبلی
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:2;padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:110px 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;line-height:1.35}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:14px}
+.lead{color:var(--mute);max-width:52ch;font-size:1.02rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 
-• به همان چت یا برنامه‌ای برگردید که سایتتان را در آن ساختید (مثلاً Claude).
-• کل کدهایی که برایتان نوشته (معمولاً با <!DOCTYPE html> یا <html> شروع می‌شود) را کپی (Copy) کنید.
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:"Lalezar",sans-serif;font-size:1.5rem}
+.links{display:flex;gap:26px;color:var(--mute);font-size:.93rem}
+.links a:hover{color:var(--ink)}
+.nav-cta{color:var(--blue);font-weight:600;border-bottom:1px solid var(--blue);padding-bottom:2px}
+@media(max-width:720px){.links{display:none}}
 
-۲. بازگشت به گیت‌هاب و ساخت فایل
+.btn{display:inline-block;padding:12px 26px;border-radius:6px;font-weight:600;transition:background .2s,color .2s}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--blue)}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
 
-1. در گیت‌هاب، صفحه را به بالاترین نقطه بکشید و در منوی بالا روی گزینه «کد» (Code) بزنید.
-2. در صفحه جدید، روی لینک آبی رنگ «ایجاد یک فایل جدید» (یا creating a new file) بزنید.
-3. در کادر باریک بالای صفحه که برای اسم فایل است، دقیقاً این کلمه را کپی و وارد کنید:
-text
-index.html
-بااحتیاط از کد استفاده کنید.
-4. در کادر بزرگ پایین صفحه (محتوای فایل)، کدهایی که از Claude کپی کردید را پیست (Paste) کنید.
-5. دکمه سبز رنگ Commit changes (یا تایید تغییرات) را بزنید و دوباره در پنجره باز شده روی دکمه سبز تایید بزنید.
-(بعد از اینکه این فایل را ذخیره کردید، آن بخش «هیچکدام» که الان قفل بود باز می‌شود و آدرس سایتتان را به شما می‌دهد).
-اگر کدهایی که هوش مصنوعی قبلی برایتان نوشته را در اختیار ندارید یا نمی‌دانید چطور آن را پیدا کنید، بگویید تا کمکتان کنم؛ در غیر این صورت، پس از ذخیره کردن فایل index.html در تب «کد»، یک اسکرین‌شات بفرستید تا آدرس سایتتان را فعال کنیم.
+.hero{padding:90px 0 110px;border-top:0}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);line-height:1.15;max-width:12ch;margin-bottom:26px}
+.hero-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+@media(max-width:820px){.hero-top{grid-template-columns:1fr;gap:18px}}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+.cmp{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);--p:50%;user-select:none}
+.cmp .side{position:absolute;inset:0}
+.cmp .after{clip-path:inset(0 0 0 var(--p))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--blue);transform:translateX(-1px);pointer-events:none;z-index:3}
+.cmp .handle::after{content:"⇄";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1rem;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 22%,transparent)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
+.tag-l{position:absolute;top:12px;z-index:2;font-size:.8rem;background:var(--ink);color:var(--paper);padding:3px 12px;border-radius:4px}
+.tag-l.r{right:12px}.tag-l.l{left:12px}
+.cap-cmp{color:var(--mute);font-size:.88rem;margin-top:12px}
+
+.old{background:#f1e4c3;overflow:hidden}
+.old div{position:absolute;font-family:Tahoma,sans-serif}
+.old .o1{top:10px;left:8px;right:8px;height:46px;background:#e0524a;transform:rotate(-1.2deg)}
+.old .o2{top:70px;left:6px;width:58%;height:130px;background:#2ea043}
+.old .o3{top:150px;right:4px;width:52%;font-weight:700;font-size:14px;color:#b00;transform:rotate(2deg)}
+.old .o4{top:190px;left:14px;width:70%;font-size:12px;color:#222;line-height:1.3}
+.old .o5{bottom:8px;left:8px;right:8px;height:60px;background:repeating-linear-gradient(45deg,#333 0 6px,#fff 6px 12px)}
+.old .o6{top:94px;right:10px;width:34%;height:80px;background:#ffeb3b;border:3px dashed #d00;font-size:13px;color:#900;display:grid;place-items:center;text-align:center}
+
+.new{background:var(--panel)}
+.new .n-top{position:absolute;top:0;left:0;right:0;height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.new .n-logo{font-family:"Lalezar",sans-serif;font-size:1.1rem}
+.new .n-menu{display:flex;gap:10px}
+.new .n-menu i{display:block;width:34px;height:6px;border-radius:3px;background:var(--line)}
+.new .n-h{position:absolute;top:84px;right:22px;left:22px;font-family:"Lalezar",sans-serif;font-size:clamp(1.3rem,3vw,2rem);line-height:1.4}
+.new .n-p{position:absolute;top:170px;right:22px;width:52%;height:8px;border-radius:4px;background:var(--line);box-shadow:0 18px 0 var(--line),0 36px 0 var(--line)}
+.new .n-b{position:absolute;bottom:26px;right:22px;padding:9px 20px;background:var(--blue);color:#fff;border-radius:5px;font-size:.9rem}
+.new .n-img{position:absolute;top:150px;left:22px;width:36%;height:44%;border-radius:6px;background:linear-gradient(160deg,var(--tint),var(--blue));opacity:.85}
+
+.svc{list-style:none;margin-top:44px;border-bottom:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline}
+@media(max-width:720px){.svc li{grid-template-columns:1fr;gap:6px}}
+.svc h3{font-size:1.9rem}
+.svc p{color:var(--mute)}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:54px;border-top:2px solid var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{padding:26px 22px 0 0}
+.steps b{display:block;font-family:"Lalezar",sans-serif;font-weight:400;font-size:3.2rem;color:var(--blue);line-height:1;margin-bottom:12px}
+.steps h3{font-size:1.25rem;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:.94rem}
+
+.demos{display:grid;gap:80px;margin-top:56px}
+.demo{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.demo:nth-child(even){grid-template-columns:1fr 1.3fr}
+.demo:nth-child(even) .frame{order:2}
+@media(max-width:820px){.demo,.demo:nth-child(even){grid-template-columns:1fr}.demo:nth-child(even) .frame{order:0}}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.frame .bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.mk{padding:0 0 26px}
+.mk-h{height:72px;background:var(--blue);display:flex;align-items:center;padding:0 22px;color:#fff;font-family:"Lalezar",sans-serif;font-size:1.25rem}
+.d2 .mk-h{background:#0f766e}
+.d3 .mk-h{background:#b45309}
+.mk-b{padding:22px;display:grid;gap:12px}
+.mk-l{height:10px;border-radius:5px;background:var(--line)}
+.mk-l.s{width:55%}.mk-l.m{width:78%}
+.mk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.mk-row span{height:64px;border-radius:6px;background:var(--tint)}
+.demo h3{font-size:1.6rem;margin-bottom:6px}
+.demo p{color:var(--mute);font-size:.95rem}
+
+.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:820px){.why{grid-template-columns:1fr;gap:20px}}
+.why ul{list-style:none;border-top:1px solid var(--line)}
+.why li{padding:20px 0;border-bottom:1px solid var(--line)}
+.why li h3{font-size:1.2rem;margin-bottom:4px}
+.why li p{color:var(--mute);font-size:.94rem}
+
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--blue);flex-shrink:0}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:10px;font-size:.95rem;max-width:62ch}
+
+.contact .big{font-size:clamp(2.2rem,6vw,4.4rem);max-width:14ch;margin-bottom:20px}
+.contact-row{display:flex;gap:40px;align-items:end;flex-wrap:wrap;justify-content:space-between}
+.contact-row p{max-width:44ch}
+
+footer{padding:34px 0;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">طراحی سایت</a>
+    <div class="links">
+      <a href="#services">خدمات</a>
+      <a href="#process">مراحل کار</a>
+      <a href="#work">نمونه‌ها</a>
+      <a href="#faq">سؤال‌ها</a>
+    </div>
+    <a class="nav-cta" href="#contact">درخواست پروژه</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>سایتی که کار می‌کنه، نه فقط خوشگل باشه</h1>
+      <div>
+        <p class="lead">بیشتر سایت‌های کسب‌وکارهای کوچک یا کند باز می‌شن یا توی گوشی به هم می‌ریزن. من سایت‌هایی می‌سازم که مشتری رو بی‌دردسر به تماس یا خرید برسونن.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#contact">درخواست پروژه</a>
+          <a class="btn btn-line" href="#work">دیدن نمونه‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmp" id="cmp">
+      <div class="side before old" aria-hidden="true">
+        <div class="o1"></div>
+        <div class="o2"></div>
+        <div class="o3">!!! تخفیف ویژه کلیک کنید !!!</div>
+        <div class="o4">متن‌های بی‌نظم، فونت‌های ناهماهنگ، دکمه‌ای که پیدا نمی‌شه و عکسی که کش اومده. صفحه‌ای که نمی‌شه روی گوشی باهاش کار کرد.</div>
+        <div class="o5"></div>
+        <div class="o6">فرم تماس؟</div>
+      </div>
+      <div class="side after new" aria-hidden="true">
+        <div class="n-top"><span class="n-logo">برند شما</span><div class="n-menu"><i></i><i></i><i></i></div></div>
+        <div class="n-h">خدماتتون، یک لمس دورتر</div>
+        <div class="n-img"></div>
+        <div class="n-p"></div>
+        <div class="n-b">درخواست مشاوره</div>
+      </div>
+      <span class="tag-l l">قبل</span>
+      <span class="tag-l r">بعد</span>
+      <div class="handle"></div>
+      <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="مقایسه‌ی سایت قبل و بعد" id="rng">
+    </div>
+    <p class="cap-cmp">نوار وسط را بکشید تا تفاوت قبل و بعد را ببینید.</p>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2>خدمات</h2>
+    <p class="lead">هر سایت بر اساس کاری ساخته می‌شه که کسب‌وکارتون انجام می‌ده، نه بر اساس یک قالب آماده.</p>
+    <ul class="svc">
+      <li><h3>سایت معرفی</h3><p>صفحه‌های خدمات، معرفی شما و فرم تماس، برای کسب‌وکاری که باید حرفه‌ای دیده بشه.</p></li>
+      <li><h3>فروشگاه ساده</h3><p>معرفی محصول، سبد خرید و اتصال به درگاه پرداخت، بدون پیچیدگی‌های اضافه.</p></li>
+      <li><h3>نوبت‌دهی آنلاین</h3><p>مشتری خودش وقت می‌گیره و دیگه پیام‌های نوبت رو دستی جواب نمی‌دین.</p></li>
+      <li><h3>صفحه‌ی فرود</h3><p>یک صفحه‌ی متمرکز برای کمپین، رویداد یا یک پیشنهاد مشخص.</p></li>
+      <li><h3>سئوی پایه</h3><p>عنوان و توضیح صفحه‌ها، ساختار درست و سرعت مناسب برای دیده شدن در گوگل.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>از شرح کار تا تحویل</h2>
+    <p class="lead">چهار مرحله‌ی مشخص، با تأیید شما در هر مرحله.</p>
+    <ol class="steps">
+      <li><b>۱</b><h3>شناخت کسب‌وکار</h3><p>می‌پرسم چی می‌فروشید، مشتری‌تون کیه و سایت باید چه کاری انجام بده.</p></li>
+      <li><b>۲</b><h3>طرح پیش از کد</h3><p>قبل از ساخت، طرح صفحه‌ها رو می‌بینید و تأیید می‌کنید.</p></li>
+      <li><b>۳</b><h3>ساخت و آزمایش</h3><p>سایت روی گوشی و کامپیوتر آزمایش می‌شه و سرعتش بررسی می‌شه.</p></li>
+      <li><b>۴</b><h3>تحویل و راهنما</h3><p>سایت آماده‌ی استفاده است و یک راهنمای کوتاه برای ویرایش متن و عکس می‌گیرید.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>نمونه‌ها</h2>
+    <p class="lead">سه نمونه‌ی دمو که با همین روش ساخته شدن.</p>
+    <div class="demos">
+      <article class="demo d1">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mk">
+            <div class="mk-h">رزومه‌ی دیجیتال</div>
+            <div class="mk-b"><div class="mk-l m"></div><div class="mk-l"></div><div class="mk-l s"></div></div>
+          </div>
+        </div>
+        <div>
+          <h3>رزومه‌ی دیجیتال</h3>
+          <p>معرفی فردی، نمونه‌کارها و راه‌های تماس سریع، در یک صفحه که روی گوشی هم خوب دیده می‌شه.</p>
+        </div>
+      </article>
+      <article class="demo d2">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mk">
+            <div class="mk-h">فروشگاه مکمل</div>
+            <div class="mk-b"><div class="mk-l m"></div><div class="mk-row"><span></span><span></span><span></span></div></div>
+          </div>
+        </div>
+        <div>
+          <h3>فروشگاه مکمل</h3>
+          <p>نمایش محصول با دسته‌بندی ساده و سبد خرید بدون مرحله‌ی اضافه، برای خریدی که کمتر از دو دقیقه طول بکشه.</p>
+        </div>
+      </article>
+      <article class="demo d3">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mk">
+            <div class="mk-h">نوبت‌دهی مطب</div>
+            <div class="mk-b"><div class="mk-l s"></div><div class="mk-row"><span></span><span></span><span></span></div><div class="mk-l m"></div></div>
+          </div>
+        </div>
+        <div>
+          <h3>نوبت‌دهی مطب</h3>
+          <p>بیمار زمان خالی را می‌بینه، انتخاب می‌کنه و درخواستش ثبت می‌شه. دیگه تلفن‌ها تا ظهر طول نمی‌کشن.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why">
+    <h2>چرا این سایت‌ها فرق دارن؟</h2>
+    <ul>
+      <li><h3>اول موبایل</h3><p>بیشتر مشتری‌ها از گوشی وارد می‌شن، پس اول صفحه‌ی گوشی طراحی می‌شه و بعد نسخه‌ی کامپیوتر.</p></li>
+      <li><h3>سرعت بالا</h3><p>تصویرها حجم‌بندی می‌شن و کدها سبک نگه داشته می‌شن تا صفحه بدون معطلی باز بشه.</p></li>
+      <li><h3>تحویل شفاف</h3><p>تعداد اصلاح‌ها، زمان و هزینه قبل از شروع مشخص می‌شه و همه‌چیز روی کاغذ می‌آد.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>سؤال‌های رایج</h2>
+    <div style="margin-top:36px">
+      <details>
+        <summary>دامنه و هاست هم با شماست؟</summary>
+        <p>بله، اگه بخواید دامنه و هاست رو هم راه‌اندازی می‌کنم. مالکیت حساب‌ها به نام خود شما ثبت می‌شه تا همیشه دسترسی داشته باشید.</p>
+      </details>
+      <details>
+        <summary>چند بار اصلاح انجام می‌دید؟</summary>
+        <p>تعداد اصلاح‌ها از اول در توافق مشخص می‌شه تا بحث بی‌پایان پیش نیاد.</p>
+      </details>
+      <details>
+        <summary>بعد از تحویل پشتیبانی دارید؟</summary>
+        <p>برای مدت مشخصی برای رفع خطا پشتیبانی دارم و این مدت قبل از شروع پروژه اعلام می‌شه.</p>
+      </details>
+      <details>
+        <summary>کار با هوش مصنوعی انجام می‌شه؟</summary>
+        <p>بله، ابزارهای هوش مصنوعی ساخت را سریع‌تر می‌کنن، ولی بازبینی، آزمایش و تنظیم نهایی با من است و هر خروجی قبل از تحویل بررسی می‌شه.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="big">پروژه‌تون رو بگید</h2>
+    <div class="contact-row">
+      <p class="lead">یک توضیح کوتاه از کسب‌وکارتون بفرستید. در اسرع وقت جواب می‌دم و یک پیشنهاد مشخص با زمان و هزینه می‌گیرید.</p>
+      <a class="btn btn-solid" href="#contact">ارسال درخواست</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>طراحی سایت</span>
+    <span>© <span id="yr"></span></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear().toLocaleString('fa-IR');
+  const rng = document.getElementById('rng');
+  const cmp = document.getElementById('cmp');
+  const setP = () => cmp.style.setProperty('--p', rng.value + '%');
+  rng.addEventListener('input', setP);
+  setP();
+</script>
+</body>
+</html>
